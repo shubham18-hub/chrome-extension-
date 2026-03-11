@@ -1,0 +1,22 @@
+[
+  "Penicillin", "Amoxicillin", "Ampicillin", "Sulfa drugs", "Sulfamethoxazole",
+  "Peanuts", "Tree nuts", "Almonds", "Walnuts", "Cashews", "Pistachios",
+  "Shellfish", "Shrimp", "Crab", "Lobster", "Fish", "Salmon", "Tuna",
+  "Milk", "Dairy", "Lactose", "Cheese", "Yogurt", "Butter",
+  "Eggs", "Egg whites", "Egg yolks",
+  "Soy", "Soybeans", "Tofu", "Soy sauce", "Edamame",
+  "Wheat", "Gluten", "Barley", "Rye", "Oats",
+  "Sesame", "Sesame seeds", "Tahini",
+  "Dust mites", "Pollen", "Ragweed", "Grass pollen", "Tree pollen",
+  "Pet dander", "Cat dander", "Dog dander",
+  "Mold", "Mildew", "Aspergillus",
+  "Latex", "Rubber",
+  "Iodine", "Contrast dye",
+  "Aspirin", "NSAIDs", "Ibuprofen", "Naproxen",
+  "Codeine", "Morphine", "Opioids",
+  "Local anesthetics", "Lidocaine", "Novocaine",
+  "Nickel", "Cobalt", "Chromium",
+  "Fragrances", "Perfumes", "Essential oils",
+  "Food dyes", "Red dye", "Yellow dye",
+  "Preservatives", "Sulfites", "MSG", "Nitrates"
+]

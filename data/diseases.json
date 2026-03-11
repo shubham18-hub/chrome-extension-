@@ -1,0 +1,20 @@
+[
+  "Diabetes", "Type 1 Diabetes", "Type 2 Diabetes", "Gestational Diabetes",
+  "Hypertension", "High Blood Pressure", "Low Blood Pressure", "Hypotension",
+  "Asthma", "COPD", "Bronchitis", "Pneumonia", "Sleep Apnea",
+  "Thyroid", "Hypothyroidism", "Hyperthyroidism", "Goiter", "Thyroid Cancer",
+  "Arthritis", "Rheumatoid Arthritis", "Osteoarthritis", "Gout", "Fibromyalgia",
+  "GERD", "Acid Reflux", "Peptic Ulcer", "IBS", "Crohn's Disease", "Ulcerative Colitis",
+  "Kidney Disease", "Chronic Kidney Disease", "Kidney Stones", "UTI",
+  "Heart Disease", "Coronary Artery Disease", "Heart Attack", "Stroke", "Atrial Fibrillation",
+  "Depression", "Anxiety", "Bipolar Disorder", "PTSD", "OCD",
+  "Migraine", "Headache", "Epilepsy", "Parkinson's Disease", "Alzheimer's Disease",
+  "Osteoporosis", "Anemia", "Iron Deficiency", "Vitamin D Deficiency", "B12 Deficiency",
+  "Liver Disease", "Hepatitis", "Fatty Liver", "Cirrhosis",
+  "Cancer", "Breast Cancer", "Lung Cancer", "Colon Cancer", "Prostate Cancer",
+  "Obesity", "Metabolic Syndrome", "High Cholesterol", "Triglycerides",
+  "Celiac Disease", "Lactose Intolerance", "Food Allergies",
+  "Eczema", "Psoriasis", "Dermatitis", "Acne",
+  "Glaucoma", "Cataracts", "Macular Degeneration",
+  "Pregnancy", "Breastfeeding", "Menopause", "PCOS"
+]

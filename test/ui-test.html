@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackSense UI Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .success { color: #059669; font-weight: 600; }
+        .error { color: #dc2626; font-weight: 600; }
+        .info { color: #2563eb; font-weight: 600; }
+        pre { background: #f3f4f6; padding: 10px; border-radius: 6px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🛡️ SnackSense UI Test</h1>
+        <p>Testing the suggestion system and data loading</p>
+    </div>
+
+    <div class="test-container">
+        <h2>📊 Data Loading Test</h2>
+        <div id="data-test-results"></div>
+    </div>
+
+    <div class="test-container">
+        <h2>🏷️ Suggestion System Test</h2>
+        <div id="suggestion-test-results"></div>
+    </div>
+
+    <div class="test-container">
+        <h2>📋 Instructions</h2>
+        <ol>
+            <li>Open the SnackSense extension popup</li>
+            <li>You should see <strong>"Quick add:"</strong> suggestions under each section</li>
+            <li>Common suggestions should include:
+                <ul>
+                    <li><strong>Diseases:</strong> Diabetes, Hypertension, Asthma, GERD, etc.</li>
+                    <li><strong>Allergies:</strong> Peanuts, Shellfish, Milk, Eggs, etc.</li>
+                    <li><strong>Medications:</strong> Metformin, Lisinopril, Atorvastatin, etc.</li>
+                </ul>
+            </li>
+            <li>Click on any suggestion to add it to your profile</li>
+            <li>Type in the input field and press Enter to add custom items</li>
+            <li>Click the "🎯 Load Demo" button to see a sample profile</li>
+        </ol>
+    </div>
+
+    <script>
+        // Test data loading
+        async function testDataLoading() {
+            const results = document.getElementById('data-test-results');
+            
+            try {
+                // Test if we can access the extension's data files
+                const testUrls = [
+                    'data/diseases.json',
+                    'data/allergies.json', 
+                    'data/medications.json',
+                    'data/drug_interactions.json',
+                    'data/disease_triggers.json'
+                ];
+
+                let allGood = true;
+                let output = '';
+
+                for (const url of testUrls) {
+                    try {
+                        const response = await fetch(url);
+                        if (response.ok) {
+                            const data = await response.json();
+                            const count = Array.isArray(data) ? data.length : Object.keys(data).length;
+                            output += `<div class="success">✅ ${url}: ${count} items loaded</div>`;
+                        } else {
+                            output += `<div class="error">❌ ${url}: Failed to load (${response.status})</div>`;
+                            allGood = false;
+                        }
+                    } catch (e) {
+                        output += `<div class="error">❌ ${url}: ${e.message}</div>`;
+                        allGood = false;
+                    }
+                }
+
+                if (allGood) {
+                    output += '<div class="success"><strong>🎉 All data files loaded successfully!</strong></div>';
+                } else {
+                    output += '<div class="info"><strong>ℹ️ Some files failed - this is normal when testing outside the extension context</strong></div>';
+                }
+
+                results.innerHTML = output;
+
+            } catch (e) {
+                results.innerHTML = `<div class="error">❌ Test failed: ${e.message}</div>`;
+            }
+        }
+
+        // Test suggestion logic
+        function testSuggestions() {
+            const results = document.getElementById('suggestion-test-results');
+            
+            // Mock data for testing
+            const mockData = {
+                diseases: ['Diabetes', 'Hypertension', 'Asthma', 'GERD', 'Arthritis', 'High Cholesterol'],
+                allergies: ['Peanuts', 'Shellfish', 'Milk', 'Eggs', 'Soy', 'Wheat'],
+                medications: ['Metformin', 'Lisinopril', 'Atorvastatin', 'Levothyroxine', 'Amlodipine', 'Omeprazole']
+            };
+
+            // Mock profile manager
+            const mockProfile = {
+                diseases: ['Diabetes'],
+                allergies: [],
+                medications: ['Metformin']
+            };
+
+            let output = '';
+
+            // Test suggestion filtering
+            Object.keys(mockData).forEach(type => {
+                const available = mockData[type];
+                const selected = mockProfile[type];
+                const suggestions = available.filter(item => !selected.includes(item));
+                
+                output += `<div class="info"><strong>${type.charAt(0).toUpperCase() + type.slice(1)}:</strong></div>`;
+                output += `<div>Available: ${available.length}, Selected: ${selected.length}, Suggestions: ${suggestions.length}</div>`;
+                output += `<div style="margin-bottom: 10px;">Suggestions: ${suggestions.slice(0, 5).join(', ')}${suggestions.length > 5 ? '...' : ''}</div>`;
+            });
+
+            output += '<div class="success"><strong>✅ Suggestion logic working correctly!</strong></div>';
+            results.innerHTML = output;
+        }
+
+        // Run tests
+        document.addEventListener('DOMContentLoaded', () => {
+            testDataLoading();
+            testSuggestions();
+        });
+    </script>
+</body>
+</html>

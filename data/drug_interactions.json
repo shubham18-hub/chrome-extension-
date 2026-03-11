@@ -1,0 +1,87 @@
+{
+  "statin": ["grapefruit", "pomelo", "alcohol"],
+  "atorvastatin": ["grapefruit", "pomelo", "alcohol"],
+  "simvastatin": ["grapefruit", "pomelo", "alcohol"],
+  "rosuvastatin": ["grapefruit", "pomelo", "alcohol"],
+  "pravastatin": ["grapefruit", "pomelo", "alcohol"],
+  
+  "warfarin": ["spinach", "kale", "broccoli", "cabbage", "greens", "cranberry", "garlic", "ginger", "alcohol", "vitamin k"],
+  "rivaroxaban": ["grapefruit", "alcohol"],
+  "apixaban": ["grapefruit", "alcohol"],
+  "blood thinner": ["spinach", "kale", "greens", "garlic", "ginger", "alcohol", "vitamin k"],
+  
+  "metformin": ["alcohol", "wine", "beer", "spirits"],
+  "insulin": ["alcohol", "wine", "beer", "spirits"],
+  "glipizide": ["alcohol", "wine", "beer", "spirits"],
+  "glyburide": ["alcohol", "wine", "beer", "spirits"],
+  
+  "antibiotic": ["milk", "yogurt", "cheese", "calcium", "dairy", "alcohol"],
+  "tetracycline": ["milk", "yogurt", "cheese", "calcium", "dairy", "iron"],
+  "doxycycline": ["milk", "yogurt", "cheese", "calcium", "dairy", "iron"],
+  "ciprofloxacin": ["milk", "yogurt", "cheese", "calcium", "dairy", "caffeine"],
+  "amoxicillin": ["alcohol"],
+  "azithromycin": ["antacids", "aluminum", "magnesium"],
+  
+  "levothyroxine": ["soy", "tofu", "walnut", "fiber", "calcium", "milk", "coffee", "iron"],
+  "methimazole": ["iodine", "kelp", "seaweed"],
+  "thyroid": ["soy", "tofu", "walnut", "calcium", "iron", "coffee"],
+  
+  "maoi": ["cheese", "aged", "cured", "wine", "beer", "soy sauce", "salami", "tyramine", "chocolate", "avocado"],
+  "antidepressant": ["alcohol", "grapefruit"],
+  "sertraline": ["alcohol", "grapefruit"],
+  "fluoxetine": ["alcohol", "grapefruit"],
+  "escitalopram": ["alcohol", "grapefruit"],
+  
+  "digoxin": ["licorice", "grapefruit", "high fiber"],
+  "furosemide": ["licorice", "alcohol"],
+  "spironolactone": ["potassium", "salt substitutes", "bananas"],
+  
+  "acetaminophen": ["alcohol", "wine", "beer", "spirits"],
+  "tylenol": ["alcohol", "wine", "beer", "spirits"],
+  "ibuprofen": ["alcohol", "wine", "beer", "spirits"],
+  "naproxen": ["alcohol", "wine", "beer", "spirits"],
+  "aspirin": ["alcohol", "wine", "beer", "spirits"],
+  
+  "prednisone": ["alcohol", "grapefruit", "licorice"],
+  "prednisolone": ["alcohol", "grapefruit", "licorice"],
+  "hydrocortisone": ["alcohol", "grapefruit", "licorice"],
+  
+  "calcium": ["spinach", "rhubarb", "beets", "swiss chard", "oxalates"],
+  "iron": ["tea", "coffee", "milk", "calcium", "fiber"],
+  "vitamin d": ["thiazides"],
+  
+  "birth control": ["st john's wort", "antibiotics"],
+  "estrogen": ["grapefruit", "st john's wort"],
+  
+  "gabapentin": ["alcohol", "antacids"],
+  "pregabalin": ["alcohol"],
+  "tramadol": ["alcohol", "grapefruit"],
+  
+  "alprazolam": ["alcohol", "grapefruit"],
+  "lorazepam": ["alcohol", "grapefruit"],
+  "clonazepam": ["alcohol", "grapefruit"],
+  "diazepam": ["alcohol", "grapefruit"],
+  "xanax": ["alcohol", "grapefruit"],
+  "ativan": ["alcohol", "grapefruit"],
+  
+  "amlodipine": ["grapefruit", "alcohol"],
+  "lisinopril": ["potassium", "salt substitutes"],
+  "losartan": ["potassium", "salt substitutes"],
+  "atenolol": ["alcohol"],
+  "metoprolol": ["alcohol"],
+  
+  "pantoprazole": ["alcohol"],
+  "omeprazole": ["alcohol", "st john's wort"],
+  "lansoprazole": ["alcohol"],
+  
+  "montelukast": ["alcohol"],
+  "theophylline": ["caffeine", "alcohol", "charcoal"],
+  
+  "methotrexate": ["alcohol", "folic acid"],
+  "hydroxychloroquine": ["alcohol"],
+  
+  "donepezil": ["alcohol"],
+  "memantine": ["alcohol"],
+  
+  "levodopa": ["protein", "iron", "vitamin b6"]
+}

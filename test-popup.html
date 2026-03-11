@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SnackSense Test</title>
+  <style>
+    body {
+      width: 300px;
+      height: 200px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+    }
+    
+    .status {
+      padding: 20px;
+      border-radius: 10px;
+      background: rgba(100, 181, 246, 0.2);
+      margin: 20px 0;
+    }
+    
+    button {
+      padding: 10px 20px;
+      background: #64b5f6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛡️ SnackSense</h1>
+  <div class="status">
+    <p>Extension is working!</p>
+    <p id="timestamp"></p>
+  </div>
+  
+  <button onclick="testFunction()">Test Button</button>
+  <button onclick="window.close()">Close</button>
+  
+  <script>
+    document.getElementById('timestamp').textContent = new Date().toLocaleTimeString();
+    
+    function testFunction() {
+      alert('SnackSense popup is working!');
+      console.log('Test button clicked at:', new Date());
+    }
+    
+    console.log('SnackSense test popup loaded successfully!');
+  </script>
+</body>
+</html>

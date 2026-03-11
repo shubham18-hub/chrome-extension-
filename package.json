@@ -1,0 +1,25 @@
+{
+  "name": "snacksense-extension",
+  "version": "2.0.0",
+  "description": "SnackSense - Smart health alerts while you shop. AI-powered ingredient & risk analysis for safer online shopping.",
+  "keywords": ["health", "shopping", "safety", "allergies", "medications", "chrome-extension", "ai"],
+  "author": "SnackSense Team",
+  "license": "MIT",
+  "scripts": {
+    "test": "jest",
+    "build": "bash deploy.sh",
+    "dev": "echo 'Load extension from current directory in Chrome Developer Mode'"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "jsdom": "^20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snacksense/extension"
+  },
+  "bugs": {
+    "url": "https://github.com/snacksense/extension/issues"
+  },
+  "homepage": "https://snacksense.app"
+}

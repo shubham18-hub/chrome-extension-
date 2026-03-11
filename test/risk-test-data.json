@@ -1,0 +1,17 @@
+[
+  {
+    "product": "Roasted Peanuts",
+    "profile": { "allergies": ["Peanuts"] },
+    "expectedRisk": "danger"
+  },
+  {
+    "product": "Sugar Free Candy",
+    "profile": { "diseases": ["Diabetes"] },
+    "expectedRisk": "caution" 
+  },
+  {
+    "product": "Cotton Shirt",
+    "profile": { "allergies": ["Peanuts"] },
+    "expectedRisk": "safe"
+  }
+]

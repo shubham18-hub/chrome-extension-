@@ -3,7 +3,12 @@
   "name": "SnackSense",
   "version": "2.0.1",
   "description": "Smart health alerts while you shop - AI-powered ingredient & risk analysis for safer shopping.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://*.openfoodfacts.org/*",
+    "https://*.nutritionix.com/*",
+    "https://*.usda.gov/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {

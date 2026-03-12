@@ -56,7 +56,7 @@
     if (hostname.includes('1mg') || hostname.includes('pharmeasy') || hostname.includes('netmeds') || hostname.includes('apollo')) {
       return true;
     }
-    const keywords = ['Tablet', 'Capsule', 'Syrup', 'Cream', 'Gel', 'Oil', 'Powder', 'Supplement', 'Vitamin', 'Protein', 'Tea', 'Coffee', 'Drink', 'Food', 'Snack', 'Chocolate', 'Biscuit', 'Cookie', 'Juice', 'Shampoo', 'Lotion', 'Soap', 'Wash', 'Toothpaste', 'Medicine', 'Nut', 'Peanut', 'Masala', 'Pack', 'Bottle', 'Jar', 'Can', 'Box', 'Fresh', 'Organic', 'Natural', 'Butter', 'Sauce', 'Spice', 'Rice', 'Flour', 'Sugar', 'Salt', 'Milk', 'Dairy', 'Cheese', 'Paneer'];
+    const keywords = ['Tablet', 'Capsule', 'Syrup', 'Cream', 'Gel', 'Oil', 'Powder', 'Supplement', 'Vitamin', 'Protein', 'Tea', 'Coffee', 'Drink', 'Food', 'Snack', 'Chocolate', 'Biscuit', 'Cookie', 'Juice', 'Shampoo', 'Lotion', 'Soap', 'Wash', 'Toothpaste', 'Medicine', 'Nut', 'Peanut', 'Masala', 'Pack', 'Bottle', 'Jar', 'Can', 'Box', 'Fresh', 'Organic', 'Natural', 'Butter', 'Sauce', 'Spice', 'Rice', 'Flour', 'Sugar', 'Salt', 'Milk', 'Dairy', 'Cheese', 'Paneer', 'Treat', 'Candy', 'Sweet', 'Jam', 'Jelly', 'Wafer', 'Cake', 'Pastry'];
     return keywords.some(k => text.toLowerCase().includes(k.toLowerCase()));
   }
 
@@ -69,7 +69,7 @@
     };
     let level = 'safe';
 
-    // Check Allergies
+    // Check Allergies (HIGHEST PRIORITY)
     if (userProfile.allergies?.length) {
       for (const allergy of userProfile.allergies) {
         const regex = new RegExp(allergy.length < 4 ? `\\b${allergy}\\b` : allergy, 'i');
@@ -80,16 +80,57 @@
       }
     }
 
-    // Check Disease Contraindications
+    // Enhanced Disease Contraindications with better keyword matching
     if (userProfile.diseases?.length) {
       for (const disease of userProfile.diseases) {
-        const triggers = diseaseMap[disease.toLowerCase()];
+        const diseaseLower = disease.toLowerCase();
+        
+        // Check disease_triggers.json
+        const triggers = diseaseMap[diseaseLower];
         if (triggers) {
           for (const trigger of triggers) {
             const regex = new RegExp(`\\b${trigger}\\b`, 'i');
             if (regex.test(textLower)) {
               if (level !== 'danger') level = 'caution';
               details.diseases.push({ disease, trigger, msg: `May affect ${disease} (contains '${trigger}')` });
+              break;
+            }
+          }
+        }
+        
+        // Additional smart detection for common products
+        const smartDetection = {
+          'diabetes': [
+            { keywords: ['sugar', 'brown sugar', 'white sugar', 'cane sugar', 'granulated'], msg: 'High sugar content - dangerous for diabetes' },
+            { keywords: ['biscuit', 'cookie', 'cake', 'pastry', 'candy', 'sweet', 'treat', 'jam', 'jelly', 'wafer'], msg: 'High sugar content - not recommended for diabetes' },
+            { keywords: ['chocolate', 'cocoa'], msg: 'Contains sugar - monitor blood glucose' },
+            { keywords: ['juice', 'soda', 'cola', 'drink'], msg: 'High sugar beverage - avoid' },
+            { keywords: ['syrup', 'honey', 'molasses', 'jaggery'], msg: 'Pure sugar - dangerous for diabetes' }
+          ],
+          'hypertension': [
+            { keywords: ['chips', 'namkeen', 'salty', 'salted', 'pickled'], msg: 'High sodium - may raise blood pressure' },
+            { keywords: ['instant', 'noodles', 'ramen'], msg: 'Very high sodium content' },
+            { keywords: ['processed', 'cured', 'smoked'], msg: 'High sodium processed food' }
+          ],
+          'heart disease': [
+            { keywords: ['fried', 'deep fried', 'crispy'], msg: 'High in unhealthy fats' },
+            { keywords: ['butter', 'ghee', 'cream'], msg: 'High saturated fat content' }
+          ],
+          'kidney disease': [
+            { keywords: ['protein', 'meat', 'fish'], msg: 'High protein - consult doctor' },
+            { keywords: ['banana', 'orange', 'tomato'], msg: 'High potassium content' }
+          ]
+        };
+        
+        if (smartDetection[diseaseLower]) {
+          for (const detection of smartDetection[diseaseLower]) {
+            if (detection.keywords.some(kw => textLower.includes(kw))) {
+              if (level !== 'danger') level = 'caution';
+              details.diseases.push({ 
+                disease, 
+                trigger: detection.keywords.find(kw => textLower.includes(kw)), 
+                msg: detection.msg 
+              });
               break;
             }
           }
